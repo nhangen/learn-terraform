@@ -368,6 +368,7 @@ def main():
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="canonical" href="{base}/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn Terraform">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{base}/">
