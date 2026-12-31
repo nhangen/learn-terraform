@@ -55,6 +55,48 @@
      keyboard user tabbing into the control sees no focus indicator at all. */
   label:has(input:focus-visible) .expill { outline:2px solid #6d28d9; outline-offset:2px; }
 </style>
+<script>
+(function () {
+  if (location.protocol !== 'https:' || location.hostname !== 'learn-terraform.pages.dev') return;
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+  const measurementId = 'G-WWXJJZZXCD';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', measurementId, {
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(script);
+  document.addEventListener('click', trackClick, true);
+  document.addEventListener('auxclick', trackClick, true);
+  function trackClick(event) {
+    const target = event.target instanceof Element ? event.target.closest('a, button') : null;
+    if (!target) return;
+    if (event.type === 'auxclick' && (!(target instanceof HTMLAnchorElement) || event.button !== 1)) return;
+    if (event.type === 'click' && event.button !== 0) return;
+    const params = {
+      element_type: target instanceof HTMLAnchorElement ? 'link' : 'button',
+      element_label: (target.getAttribute('aria-label') || target.textContent || '').trim().slice(0, 80)
+    };
+    if (target instanceof HTMLAnchorElement) {
+      const url = new URL(target.href, location.href);
+      if (url.protocol === 'http:' || url.protocol === 'https:') {
+        params.destination = url.origin === location.origin ? url.pathname + url.hash : url.hostname + url.pathname;
+      }
+    }
+    const section = target.closest('section, header, footer');
+    if (section && section.id) params.section_id = section.id;
+    gtag('event', 'site_click', params);
+  }
+})();
+</script>
 </head>
 <body>
 <div style="background:#ffffff">
