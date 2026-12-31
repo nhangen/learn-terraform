@@ -77,3 +77,7 @@ committed `public/`. That turns "someone edited the design and forgot to build"
 into a red check rather than a published page that no longer matches its source.
 It checks out full history because the sitemap's `lastmod` is the design file's
 last commit date, which a shallow clone cannot resolve.
+
+## Analytics
+
+The production hostname uses a dedicated Google Analytics 4 property, `Learn Terraform (learn-terraform.pages.dev)` (`G-WWXJJZZXCD`), under Axelroark. The Google tag sends page views and sanitized `site_click` interactions; not query strings, full referrers, Google Signals or ad personalization. It does not load on local or preview hosts, or when Do Not Track / Global Privacy Control is enabled.
