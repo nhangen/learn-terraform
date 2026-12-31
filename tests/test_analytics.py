@@ -14,5 +14,13 @@ class AnalyticsTests(unittest.TestCase):
             self.assertIn(guard, html)
         self.assertEqual(html.count('googletagmanager.com/gtag/js'), 1)
 
+    def test_visitor_facing_disclosure(self):
+        html = (ROOT / 'public/index.html').read_text()
+        footer = re.search(r'<footer\b[^>]*>(.*?)</footer>', html, re.DOTALL)
+        self.assertIsNotNone(footer)
+        self.assertIn('This site uses Google Analytics for page views and link interactions.', footer.group(1))
+        self.assertIn('Do Not Track and Global Privacy Control', footer.group(1))
+        self.assertIn('https://policies.google.com/privacy', footer.group(1))
+
 if __name__ == '__main__':
     unittest.main()
